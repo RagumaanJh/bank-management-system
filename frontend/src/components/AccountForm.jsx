@@ -27,6 +27,11 @@ function AccountForm() {
       return;
     }
 
+      if (limit < 0 || bal > limit) {
+           setError(`Initial balance cannot exceed ₹${limit}`);
+           return;
+         }
+
     try {
       setError("");
 
@@ -58,11 +63,11 @@ function AccountForm() {
 
           <form onSubmit={handleSubmit}>
             <input
-              className="form-control mb-3"
-              placeholder="Account Number"
-              value={accountNumber}
-              onChange={(e) => setAccountNumber(e.target.value)}
-              required
+                className="form-control mb-3"
+                            placeholder="Account Number"
+                            value={accountNumber}
+                            onChange={(e) => setAccountNumber(e.target.value)}
+                            required
             />
 
             <input

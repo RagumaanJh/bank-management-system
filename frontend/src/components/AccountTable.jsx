@@ -23,7 +23,6 @@ function AccountTable({ accounts, reload }) {
     }
 
     await updateAccount(editing.id, {
-      accountNumber: editing.accountNumber,
       customerName: editing.customerName,
       balance: Number(editing.balance),
       maxLimit: Number(editing.maxLimit)
