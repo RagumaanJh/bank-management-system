@@ -15,12 +15,12 @@ public class BankAccountController {
 
     private final BankAccountService service;
 
-    // Constructor injection
+
     public BankAccountController(BankAccountService service) {
         this.service = service;
     }
 
-    // CREATE account
+
     @PostMapping
     public ResponseEntity<BankAccount> createAccount(
             @RequestBody BankAccount account) {
@@ -29,13 +29,12 @@ public class BankAccountController {
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
 
-    // READ all accounts
     @GetMapping
     public ResponseEntity<List<BankAccount>> getAllAccounts() {
         return ResponseEntity.ok(service.getAllAccounts());
     }
 
-    // READ account by id
+
     @GetMapping("/{id}")
     public ResponseEntity<BankAccount> getAccountById(
             @PathVariable String id) {
@@ -43,7 +42,6 @@ public class BankAccountController {
         return ResponseEntity.ok(service.getAccountById(id));
     }
 
-    // UPDATE account
     @PutMapping("/{id}")
     public ResponseEntity<BankAccount> updateAccount(
             @PathVariable String id,
@@ -52,7 +50,7 @@ public class BankAccountController {
         return ResponseEntity.ok(service.updateAccount(id, account));
     }
 
-    // DELETE account
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAccount(
             @PathVariable String id) {

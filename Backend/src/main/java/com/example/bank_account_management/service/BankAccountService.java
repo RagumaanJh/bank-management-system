@@ -1,6 +1,7 @@
 package com.example.bank_account_management.service;
 
 
+import com.example.bank_account_management.exception.ResourceNotFoundException;
 import com.example.bank_account_management.model.BankAccount;
 import com.example.bank_account_management.repository.BankAccountRepository;
 import org.slf4j.LoggerFactory;
@@ -52,13 +53,13 @@ public class BankAccountService {
     public BankAccount getAccountById(String id) {
         return repository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Account not found"));
+                        new ResourceNotFoundException("Account not found"));
     }
 
 
     public BankAccount updateAccount(String id, BankAccount updated) {
         BankAccount existing = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Account not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Account not found"));
 
         double newBalance = updated.getBalance();
         double newMaxLimit = updated.getMaxLimit();
@@ -77,10 +78,10 @@ public class BankAccountService {
             );
         }
 
-        existing.setAccountNumber(updated.getAccountNumber());
+
         existing.setCustomerName(updated.getCustomerName());
         existing.setBalance(newBalance);
-        existing.setMaxLimit(newMaxLimit); // ✅ NOW ALLOWED
+        existing.setMaxLimit(newMaxLimit);
 
         return repository.save(existing);
     }

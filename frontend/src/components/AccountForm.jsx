@@ -9,7 +9,7 @@ function AccountForm() {
   const [customerName, setCustomerName] = useState("");
   const [balance, setBalance] = useState("");
   const [maxLimit, setMaxLimit] = useState("");
-  const [error, setError] = useState(""); // ✅ FIX
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -49,7 +49,7 @@ function AccountForm() {
         <div className="card shadow-sm p-4">
           <h4>Create New Account</h4>
 
-          {/* ✅ ERROR DISPLAY */}
+
           {error && (
             <div className="alert alert-danger mb-3">
               {error}
