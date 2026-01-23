@@ -202,5 +202,4 @@ Docker deployment
 
 👤 Author
 
-Developed by: [Your Name]
-Purpose: Learning Full-Stack Development with Spring Boot & React
+Developed by: [J.Ragumaan]
