@@ -1,52 +1,19 @@
-import { useContext } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { AuthContext } from "../contexts/AuthContext";
+import { Link } from "react-router-dom";
 
-export default function Navbar() {
-  const { user, logout } = useContext(AuthContext);
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
-
+function Navbar() {
   return (
-    <nav style={{
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      padding: "10px 20px",
-      backgroundColor: "#f0f0f0",
-      marginBottom: "20px"
-    }}>
-      <div>
-        <Link to={user?.role === "ADMIN" ? "/admin/restaurants" : "/restaurants"}>
-          <strong>FoodApp</strong>
-        </Link>
-      </div>
-      <div style={{ display: "flex", gap: "15px" }}>
-        {user && user.role === "CUSTOMER" && (
-          <>
-            <Link to="/cart">Cart</Link>
-            <Link to="/orders">My Orders</Link>
-          </>
-        )}
-        {user && user.role === "ADMIN" && (
-          <>
-            <Link to="/admin/restaurants">Restaurants</Link>
-            <Link to="/admin/orders">Orders</Link>
-          </>
-        )}
-        {user ? (
-          <button onClick={handleLogout}>Logout</button>
-        ) : (
-          <>
-            <Link to="/login">Login</Link>
-            <Link to="/signup">Signup</Link>
-          </>
-        )}
+    <nav className="navbar navbar-light bg-white shadow-sm px-4">
+      <span className="navbar-brand fw-bold">SecureBank</span>
+
+      <div className="d-flex align-items-center gap-3">
+        <div className="text-end">
+          <div className="fw-semibold">Admin User</div>
+          <small className="text-muted">admin@securebank.com</small>
+        </div>
+        <button className="btn btn-outline-dark btn-sm">Logout</button>
       </div>
     </nav>
   );
 }
+
+export default Navbar;
