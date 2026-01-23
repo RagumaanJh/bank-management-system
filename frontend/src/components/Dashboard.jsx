@@ -11,8 +11,20 @@ function Dashboard() {
     load();
   }, []);
 
+
   const load = async () => {
-    setAccounts(await getAllAccounts());
+    try {
+      const data = await getAllAccounts();
+      setAccounts(data);
+    } catch (err) {
+      console.error("Auth error:", err);
+
+
+      localStorage.removeItem("auth");
+      localStorage.removeItem("username");
+
+      navigate("/login");
+    }
   };
 
   const totalBalance = accounts.reduce(

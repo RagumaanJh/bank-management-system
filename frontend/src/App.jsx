@@ -1,19 +1,20 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
+import { Routes, Route } from "react-router-dom";
+import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
-import AccountForm from "./components/AccountForm";
+import Navbar from "./components/Navbar";
 
 function App() {
+  const isAuthenticated = !!localStorage.getItem("auth");
+
   return (
-    <BrowserRouter>
-      <Navbar />
-      <div className="container mt-4">
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/create" element={<AccountForm />} />
-        </Routes>
-      </div>
-    </BrowserRouter>
+    <>
+      {isAuthenticated && <Navbar />}
+
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/" element={isAuthenticated ? <Dashboard /> : <Login />} />
+      </Routes>
+    </>
   );
 }
 
