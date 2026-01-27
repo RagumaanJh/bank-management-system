@@ -22,37 +22,64 @@ class BankAccountServiceTest {
     @Mock
     private BankAccountRepository repository;
 
+    @Mock
+    private SequenceGeneratorService sequenceGeneratorService;
+
     @InjectMocks
     private BankAccountService service;
 
     @Test
-    void createAccount_shouldSave_whenBalanceIsPositive() {
-        BankAccount account =
-                new BankAccount("ACC1001", "Ravi", 5000);
+    void createAccount_shouldSave_whenBalanceIsValid() {
+        BankAccount account = new BankAccount();
+        account.setCustomerName("Ravi");
+        account.setBalance(5000);
+        account.setMaxLimit(10000);
+
+        when(sequenceGeneratorService.generateSequence("bank_account_seq"))
+                .thenReturn(1L);
 
         when(repository.save(any(BankAccount.class)))
-                .thenReturn(account);
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
         BankAccount result = service.createAccount(account);
 
         assertNotNull(result);
         assertEquals(5000, result.getBalance());
-        verify(repository, times(1)).save(account);
+        assertEquals("SBIN000001", result.getAccountNumber());
+
+        verify(repository, times(1)).save(any(BankAccount.class));
     }
 
     @Test
     void createAccount_shouldThrowException_whenBalanceIsNegative() {
-        BankAccount account =
-                new BankAccount("ACC1002", "Ravi", -100);
+        BankAccount account = new BankAccount();
+        account.setBalance(-100);
+        account.setMaxLimit(1000);
 
         assertThrows(IllegalArgumentException.class, () ->
                 service.createAccount(account));
     }
 
     @Test
-    void updateAccount_shouldUpdate_whenBalanceIsValid() {
-        BankAccount existing =
-                new BankAccount("ACC1001", "Ravi", 3000);
+    void createAccount_shouldThrowException_whenBalanceExceedsLimit() {
+        BankAccount account = new BankAccount();
+        account.setBalance(6000);
+        account.setMaxLimit(5000);
+
+        assertThrows(IllegalArgumentException.class, () ->
+                service.createAccount(account));
+    }
+
+    @Test
+    void updateAccount_shouldUpdate_whenDataIsValid() {
+        BankAccount existing = new BankAccount();
+        existing.setBalance(3000);
+        existing.setMaxLimit(10000);
+
+        BankAccount updated = new BankAccount();
+        updated.setCustomerName("Ravi");
+        updated.setBalance(4000);
+        updated.setMaxLimit(10000);
 
         when(repository.findById("1"))
                 .thenReturn(Optional.of(existing));
@@ -60,11 +87,7 @@ class BankAccountServiceTest {
         when(repository.save(any(BankAccount.class)))
                 .thenReturn(existing);
 
-        BankAccount updated =
-                new BankAccount("ACC1001", "Ravi", 4000);
-
-        BankAccount result =
-                service.updateAccount("1", updated);
+        BankAccount result = service.updateAccount("1", updated);
 
         assertEquals(4000, result.getBalance());
         verify(repository).save(existing);
@@ -72,14 +95,16 @@ class BankAccountServiceTest {
 
     @Test
     void updateAccount_shouldThrowException_whenBalanceIsNegative() {
-        BankAccount existing =
-                new BankAccount("ACC1001", "Ravi", 3000);
+        BankAccount existing = new BankAccount();
+        existing.setBalance(3000);
+        existing.setMaxLimit(5000);
+
+        BankAccount updated = new BankAccount();
+        updated.setBalance(-50);
+        updated.setMaxLimit(5000);
 
         when(repository.findById("1"))
                 .thenReturn(Optional.of(existing));
-
-        BankAccount updated =
-                new BankAccount("ACC1001", "Ravi", -50);
 
         assertThrows(IllegalArgumentException.class, () ->
                 service.updateAccount("1", updated));

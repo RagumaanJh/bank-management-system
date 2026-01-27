@@ -3,6 +3,7 @@ package com.example.bank_account_management.model;
 
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "bank_accounts")
@@ -11,6 +12,7 @@ public class BankAccount {
     @Id
     private String id;
 
+    @Indexed(unique = true)
     private String accountNumber;
     private String customerName;
     private double balance;

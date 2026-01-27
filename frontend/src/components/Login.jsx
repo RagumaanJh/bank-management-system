@@ -42,8 +42,16 @@ function Login() {
   };
 
   return (
+    <>
+   <div className="login-page">
+
     <div className="container d-flex justify-content-center align-items-center vh-100">
+
       <div className="card shadow-sm p-4" style={{ width: "360px" }}>
+            <h3 className="text-center fw-bold  text-primary mb-4">
+                                  Secure Bank Pvt Ltd
+                                </h3>
+
         <h4 className="text-center mb-3">Admin Login</h4>
 
         {error && (
@@ -75,7 +83,14 @@ function Login() {
           </button>
         </form>
       </div>
+
     </div>
+<footer className="login-footer">
+      © {new Date().getFullYear()} Secure Bank Pvt Ltd. All rights reserved.
+    </footer>
+
+    </div>
+    </>
   );
 }
 

@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route,  Navigate } from "react-router-dom";
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
 import Navbar from "./components/Navbar";
@@ -13,12 +13,23 @@ function App() {
 
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/" element={isAuthenticated ? <Dashboard /> : <Login />} />
+        <Route
+          path="/"
+          element={
+            isAuthenticated
+              ? <Dashboard />
+              : <Navigate to="/login" replace />
+          }
+        />
 
           <Route
-            path="/create"
-            element={isAuthenticated ? <AccountForm /> : <Login />}
-          />
+                    path="/create"
+                    element={
+                      isAuthenticated
+                        ? <AccountForm />
+                        : <Navigate to="/login" replace />
+                    }
+                  />
       </Routes>
     </>
   );

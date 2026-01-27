@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 function AccountForm() {
   const navigate = useNavigate();
 
-  const [accountNumber, setAccountNumber] = useState("");
+//   const [accountNumber, setAccountNumber] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [balance, setBalance] = useState("");
   const [maxLimit, setMaxLimit] = useState("");
@@ -36,7 +36,7 @@ function AccountForm() {
       setError("");
 
       await createAccount({
-        accountNumber,
+//         accountNumber,
         customerName,
         balance: bal,
         maxLimit: limit
@@ -62,13 +62,13 @@ function AccountForm() {
           )}
 
           <form onSubmit={handleSubmit}>
-            <input
-                className="form-control mb-3"
-                            placeholder="Account Number"
-                            value={accountNumber}
-                            onChange={(e) => setAccountNumber(e.target.value)}
-                            required
-            />
+{/*             <input */}
+{/*                 className="form-control mb-3" */}
+{/*                             placeholder="Account Number" */}
+{/*                             value={accountNumber} */}
+{/*                             onChange={(e) => setAccountNumber(e.target.value)} */}
+{/*                             required */}
+{/*             /> */}
 
             <input
               className="form-control mb-3"
